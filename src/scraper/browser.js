@@ -7,7 +7,8 @@ puppeteer.use(StealthPlugin());
 
 let _browser = null;
 
-const CHROME_PATH = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const CHROME_PATH = process.env.PUPPETEER_EXECUTABLE_PATH ||
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 async function getBrowser() {
   if (_browser) return _browser;
