@@ -5,6 +5,8 @@ services:
     build: .
     restart: unless-stopped
     env_file: .env
+    ports:
+      - "8080:8080"
     volumes:
       - ./.wwebjs_auth:/app/.wwebjs_auth
       - ./data:/app/data
