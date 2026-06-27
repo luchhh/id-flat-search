@@ -1,0 +1,31 @@
+'use strict';
+const { Client, LocalAuth } = require('whatsapp-web.js');
+const qrcode = require('qrcode-terminal');
+
+let _client = null;
+
+async function getWhatsAppClient() {
+  if (_client) return _client;
+
+  _client = new Client({
+    authStrategy: new LocalAuth({ dataPath: '.wwebjs_auth' }),
+    puppeteer: {
+      headless: true,
+      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
+    },
+  });
+
+  _client.on('qr', qr => {
+    console.log('Scan this QR code to authenticate:');
+    qrcode.generate(qr, { small: true });
+  });
+
+  _client.on('ready', () => console.log('WhatsApp client ready'));
+  _client.on('auth_failure', msg => console.error('WhatsApp auth failed:', msg));
+  _client.on('disconnected', () => { _client = null; });
+
+  await _client.initialize();
+  return _client;
+}
+
+module.exports = { getWhatsAppClient };
